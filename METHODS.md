@@ -32,7 +32,7 @@ The analysis uses Python and Jupyter with xarray, rioxarray, Dask, dask-geopanda
 
 Open the notebooks in [notebooks/](notebooks/) so their relative paths resolve from that directory. The repository includes [sample field data](data/fields/), [crop data](data/crops/), and [saved score matrices](data/scores/). Some cells reference larger source downloads or intermediate files, including paths under `../datasets/` from the original working environment. See the [data sources](#data-sources) before rerunning those steps. To read the report offline, open [docs/index.html](docs/index.html) in a browser from a checkout of the repository.
 
-The [interactive map](https://jqwhite.github.io/future_fields/map/) uses the Folium HTML export from the analysis notebook. To rebuild its web files, run `python3 scripts/prepare_web_map.py path/to/FutureFields_Crop_Suitability_Assessment.html` from the repository root. The map fetches field locations, boundaries, and scores as needed. To preview the map and video locally, run `python3 -m http.server --directory docs` and open `http://localhost:8000/`.
+The [interactive map](https://jqwhite.github.io/future_fields/map/) uses the Folium HTML export from the analysis notebook. To unpack an original Folium export before applying the score correction, run `python3 scripts/prepare_web_map.py path/to/FutureFields_Crop_Suitability_Assessment.html` from the repository root. The map fetches field locations, boundaries, and scores as needed. To preview the map and video locally, run `python3 -m http.server --directory docs` and open `http://localhost:8000/`.
 
 ## Data sources
 
@@ -46,7 +46,7 @@ The [interactive map](https://jqwhite.github.io/future_fields/map/) uses the Fol
 
 * **Climate data for temperature and growing season:** [The  Localized Constructed Analogs (LOCA) Derived Variables](https://atlas.globalchange.gov/pages/nca4archive) from the [4th National Climate Assessment](https://atlas.globalchange.gov/pages/nca4archive) [2.8 GB ZIP file](https://downloads.globalchange.gov/scenarios/LOCA_data_all.tar.gz) [8,9].
 
-* **Climate data for spring and summer temperature and precipitation:** The Climate Toolbox [Climate Mapper](https://climatetoolbox.org/tool/Climate-Mapper) datasets for mean and minimum summer temperatures, minimum annual temperatures, and annual precipitation for recent and mid-century climate scenarios [7].
+* **Climate data for spring and summer temperature and precipitation:** The Climate Toolbox [Climate Mapper](https://climatetoolbox.org/tool/Climate-Mapper) datasets for mean and minimum summer temperatures, minimum annual temperatures, and March–May and June–August precipitation totals for historical and mid-century climate scenarios [7].
 
 * **Crop translator:** A translation file of Cropland Data Layer / Crop Sequence Boundary crop codes to likely EcoCrop species: [cdl_to_ecocrop_code_translator.csv](data/crops/cdl_to_ecocrop_code_translator.csv)
 
@@ -174,7 +174,7 @@ The photoperiod score was calculated in several steps.
 
 #### Temperature
 
-Photoperiod data for fields are derived from LOCA variables from the Fourth National Climate Assessment [8]. The temperature score is calculated differently for annual and non-annual crops ( biennials and perennials).
+The 41°F growing-season length is derived from LOCA. The 2036–2065 layers store changes relative to 1976–2005, so the historical field length is added before applying the crop-cycle rule. Mean and minimum summer temperature and minimum annual temperature are from Climate Toolbox. The winter gate applies unless the EcoCrop life-span label is exactly annual; this rule reproduces the original saved matrix before the growing-season correction.
 
 1. Annual Crops:
 * Check if the growing season is long enough for the crop cycle. If not, score = -1.
@@ -182,14 +182,13 @@ Photoperiod data for fields are derived from LOCA variables from the Fourth Nati
 * If the average temperature during the growing season is outside of the absolute temperature range tolerated by the crop for growth, score = -1.
 * If the average temperature during the growing season is  within the absolute temperature range for the crop,  but outside the optimal range, score = +0.5.
 * If the average temperature during the growing season is within the optimal temperature range, score = +1.
-* If no crop temperature characteristics are available, score 0.
 1. Biennial and Perennial Crops:
 * Check if the minimum annual temperature is greater than the killing temperature for rest.  If not, score = -1. (Cold will kill the crop over the winter).
 * Otherwise, score as per annual crops.
 
 ##### Temperature score distribution for sample fields
 
-![Temperature Score Distributions](images/temparature_score_distributioins.png "Temperature Score Distributions")
+See [current score distributions](https://jqwhite.github.io/future_fields/#figure-7). The original temperature plot remains in version history and should not be used for future comparisons.
 
 #### Rainfall
 
@@ -234,3 +233,7 @@ Precipitation data for fields are from the Climate Toolbox Climate Mapper [7].  
 11. Soil Survey Staff. *Gridded National Soil Survey Geographic (gNATSGO) Database for the Conterminous United States*. In: **United States Department of Agriculture, Natural Resources Conservation Service** [Internet]. 19 Dec 2023 [cited 23 Aug 2024]. Available: [https://www.nrcs.usda.gov/resources/data-and-reports/gridded-national-soil-survey-geographic-database-gnatsgo](https://www.nrcs.usda.gov/resources/data-and-reports/gridded-national-soil-survey-geographic-database-gnatsgo)
 
 12. Gonzalez P, Garfin GM, Breshears DD, Brooks KM, Brown HE, Elias EH, et al. 2018: *Southwest*. In: Reidmiller DR, Avery CW, Easterling DR, Kunkel KE, Lewis KLM, Maycock TK, Stewart BC, editors. *Impacts, risks, and adaptation in the United States: Fourth national climate assessment, volume II*. Washington DC: **U.S. Global Change Research Program**; 2018. pp. 1101–1184. Available: [https://nca2018.globalchange.gov/chapter/southwest](https://nca2018.globalchange.gov/chapter/southwest)
+
+## Reproducing the December 2026 correction
+
+Start from the [original published data at c35f219](https://github.com/jqwhite/future_fields/tree/c35f21965b4aaa9884fbd7be34cb5309ff5ed3da). Run `python scripts/recompute_future_scores.py /path/to/original-checkout` using this version of the script. It first reproduces all original temperature and overall values and verifies coordinate alignment before saving corrected future values and dependent field exports. The script checks that the original annual-only rule is preserved, including for mixed life-span labels. The intermediate field comparison export now uses a gzip-compressed pickle (`csb_sample_with_jaccard_comparisons6.pkl.gz`); it was already a pickle despite the old `.parquet` extension. The original recording is retained as an archive. Run `python scripts/plot_corrected_report.py /path/to/updated-checkout` to regenerate the corrected report figures.

@@ -1,0 +1,55 @@
+{
+  "fields": 1200,
+  "crops": 2568,
+  "temperature_pairs_changed": [
+    0,
+    675002,
+    696008
+  ],
+  "overall_pairs_changed": [
+    0,
+    675002,
+    696008
+  ],
+  "fields_top_set_changed": [
+    0,
+    1074,
+    1014
+  ],
+  "fields_max_score_changed": [
+    0,
+    1017,
+    910
+  ],
+  "mean_jaccard_before": [
+    0.16913557043283903,
+    0.1538986882387555,
+    0.62719724179859
+  ],
+  "mean_jaccard_after": [
+    0.3529237279714384,
+    0.2638835426081497,
+    0.6896466777854964
+  ],
+  "matching_fields_before_after_after_without_rainfall": [
+    [
+      14,
+      14,
+      56
+    ],
+    [
+      1,
+      24,
+      102
+    ],
+    [
+      1,
+      27,
+      103
+    ]
+  ],
+  "recorded_profile_winner_changes_future": [
+    35,
+    26
+  ]
+}
