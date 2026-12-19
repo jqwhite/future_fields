@@ -133,3 +133,13 @@ function setLegend(open) {
 }
 toggle.onclick = () => setLegend(legend.hidden);
 setLegend(!window.matchMedia("(max-width: 600px)").matches);
+
+// Read color inputs from the loaded feature, not the original Folium export's
+// generated case list. That list cannot follow score-data-only updates.
+function futureFieldsGradient(value, low, high) {
+    const stops = [[178, 34, 34], [255, 255, 255], [100, 149, 237]];
+    const t = Math.max(0, Math.min(1, (value - low) / (high - low))) * 2;
+    const i = Math.min(1, Math.floor(t));
+    const rgb = stops[i].map((v, j) => Math.round(v + (stops[i + 1][j] - v) * (t - i)));
+    return "#" + rgb.map(v => v.toString(16).padStart(2, "0")).join("");
+}
