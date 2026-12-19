@@ -1,0 +1,104 @@
+.leaflet-container {
+    background: #f5f5f2;
+}
+.muted-basemap {
+    filter: grayscale(1) contrast(.8) brightness(1.1);
+}
+#legend-container {
+    max-height: calc(100% - 36px);
+    max-width: calc(100vw - 115px);
+    overflow-y: auto;
+}
+.leaflet-control-layers-expanded {
+    max-width: calc(100vw - 40px);
+}
+.leaflet-control-layers label {
+    white-space: normal;
+}
+.leaflet-popup-content {
+    max-width: calc(100vw - 70px);
+    max-height: 65vh;
+    overflow: auto;
+}
+.foliumpopup .crop-list {
+    width: min(740px, calc(100vw - 84px));
+    max-height: 300px;
+    margin-top: .5rem;
+    overflow: auto;
+}
+.foliumpopup .crop-list table {
+    margin: 0;
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+.foliumpopup .crop-list th, .foliumpopup .crop-list td {
+    padding: 4px 8px;
+    vertical-align: top;
+}
+.foliumpopup .crop-list th {
+    position: sticky;
+    top: 0;
+    background: #ddd;
+}
+.foliumpopup .crop-list tbody tr:nth-child(even) {
+    background: #f5f5f5;
+}
+#map-status {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1100;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background: white;
+    box-shadow: 0 1px 5px #0004;
+    font: 14px/1.4 system-ui, sans-serif;
+}
+@media (max-width: 600px) {
+    #legend-container:has(#legend-content[hidden]) {
+        width: auto !important;
+        padding: 3px !important;
+    }
+    #legend-toggle {
+        margin-bottom: 0 !important;
+    }
+    .foliumpopup .leaflet-popup-content {
+        width: min(340px, calc(100vw - 70px)) !important;
+    }
+    .foliumpopup .leaflet-popup-content > div > table {
+        width: 100%;
+        table-layout: fixed;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .foliumpopup .leaflet-popup-content > div > table th {
+        width: 44%;
+    }
+    .foliumpopup .crop-list {
+        width: 100%;
+        max-height: none;
+        overflow: visible;
+    }
+    .foliumpopup .crop-list thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+    .foliumpopup .crop-list tbody, .foliumpopup .crop-list tr, .foliumpopup .crop-list td {
+        display: block;
+    }
+    .foliumpopup .crop-list td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .foliumpopup .crop-list td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: .82em;
+        font-weight: bold;
+    }
+}

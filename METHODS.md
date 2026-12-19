@@ -32,6 +32,8 @@ The analysis uses Python and Jupyter with xarray, rioxarray, Dask, dask-geopanda
 
 Open the notebooks in [notebooks/](notebooks/) so their relative paths resolve from that directory. The repository includes [sample field data](data/fields/), [crop data](data/crops/), and [saved score matrices](data/scores/). Some cells reference larger source downloads or intermediate files, including paths under `../datasets/` from the original working environment. See the [data sources](#data-sources) before rerunning those steps. To read the report offline, open [docs/index.html](docs/index.html) in a browser from a checkout of the repository.
 
+The [interactive map](https://jqwhite.github.io/future_fields/map/) uses the Folium HTML export from the analysis notebook. To rebuild its web files, run `python3 scripts/prepare_web_map.py path/to/FutureFields_Crop_Suitability_Assessment.html` from the repository root. The map fetches field locations, boundaries, and scores as needed. To preview the map and video locally, run `python3 -m http.server --directory docs` and open `http://localhost:8000/`.
+
 ## Data sources
 
 * **Agricultural field data (Crop Sequence Boundaries):** The [Crop Sequence Boundary](https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/) file for the 2016-2023 growing seasons from the [National Agricultural Statistics Service](https://www.nass.usda.gov/) [5.6 GB ZIP file](https://www.nass.usda.gov/Research_and_Science/Crop-Sequence-Boundaries/datasets/NationalCSB_2016-2023_rev23.zip).  This dataset contains field location, shape, and attributes for agricultural fields in the Continental United States [1].

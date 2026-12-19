@@ -2,7 +2,7 @@
 
 Which crops fit a particular field, and how does that change as the climate warms? Future Fields compares crops grown in Arizona, Colorado, New Mexico, and Utah with the crops that score highest for the same fields under historical and mid-century conditions.
 
-**[Read the illustrated report](https://jqwhite.github.io/future_fields/)** · [Explore the interactive map](https://future-fields.s3.amazonaws.com/FutureFields_Crop_Suitability_Assessment.html) · [Watch the video walkthrough](https://future-fields.s3.amazonaws.com/Future_Fields_Video_Walkthrough.mp4)
+**[Read the illustrated report](https://jqwhite.github.io/future_fields/)** · [Explore the interactive map](https://jqwhite.github.io/future_fields/map/) · [Watch the video walkthrough](https://jqwhite.github.io/future_fields/video/)
 
 [![Map of Four Corners fields colored by the crop recorded in 2023](docs/previews/field-locations.webp)](https://jqwhite.github.io/future_fields/#figure-1)
 
